@@ -22,11 +22,15 @@
 // Adressage par ROM et non par index : getTempCByIndex() refait une recherche sur le
 // bus à chaque appel, une sonde débranchée décalerait l'index de l'autre (inversion
 // silencieuse bain/laser).
-// Tant qu'elles valent ces valeurs factices, les sondes sont lues "absentes" :
-// régulation coupée + sécurité BLOQUÉE (fail-safe).
-// Relevées au banc le 2026-11-25 (sonde bain chauffée à la main : 17,7 -> 31,3 °C).
-#define ADDR_SONDE_BAIN   {0x28, 0x30, 0x4F, 0xD3, 0x00, 0x00, 0x00, 0xFC}
-#define ADDR_SONDE_LASER  {0x28, 0x4F, 0xE3, 0xC9, 0x00, 0x00, 0x00, 0x71}
+// Une sonde absente du bus est lue "absente" : régulation coupée + sécurité BLOQUÉE
+// (fail-safe).
+// Sondes neuves contrôlées au point de glace le 2026-11-29 (eau + glace pilée, stabilisé) :
+//   bain  ...EB...8C : +0,06/+0,12 °C   laser ...F0...30 : +0,06/+0,19 °C
+//   rechange {0x28, 0x8D, 0xB0, 0x11, 0x10, 0x00, 0x00, 0x0C} : +0,19/+0,56 °C
+// Identifiées en chauffant chaque sonde à la main. Remplacent les sondes du
+// 2026-11-25 (ancienne bain ...FC hors spec : -3,4 °C au point de glace).
+#define ADDR_SONDE_BAIN   {0x28, 0xEB, 0xC6, 0x11, 0x10, 0x00, 0x00, 0x8C}
+#define ADDR_SONDE_LASER  {0x28, 0xF0, 0xC2, 0x11, 0x10, 0x00, 0x00, 0x30}
 
 // Plage de température plausible ; hors plage = sonde considérée en défaut.
 // (85,0 °C = valeur de reset à la mise sous tension d'un DS18B20 : exclue.)
