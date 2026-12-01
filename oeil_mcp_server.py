@@ -156,6 +156,11 @@ async def capture_microscope(settle_ms: int = 500) -> bytes | None:
     ]
     log(f"microscope : capture via {' '.join(cmd)}")
 
+    # Supprimer l'image précédente : fswebcam peut sortir en code 0 sans rien
+    # écrire (device occupé, ex. VLC ouvert) et on renverrait alors l'ancienne
+    # image comme si elle était neuve.
+    MICROSCOPE_OUTPUT.unlink(missing_ok=True)
+
     try:
         proc = await asyncio.create_subprocess_exec(
             *cmd,
