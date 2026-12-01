@@ -62,3 +62,10 @@ avahi-resolve -n cam-1.local
 
 En dernier recours, remplacer `cam-{}.local` par les IP directes dans
 le code (constante `CAMERA_HOSTNAME`).
+
+## Projets de l'atelier dans des dépôts séparés
+
+Ces projets ont démarré dans ce dépôt ; ils ont désormais le leur, avec leur historique :
+
+- [regulation-laser](https://github.com/SierraCharlie56/regulation-laser) : régulation du bain de refroidissement du tube laser + interlock MYJG (ESP32)
+- [winds400-banc](https://github.com/SierraCharlie56/winds400-banc) : diagnostic girouette WindS400 et banc d'essai ESP8266
